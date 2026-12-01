@@ -1,0 +1,1387 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, "Noto Sans KR", sans-serif;
+      background: #f5f7fb;
+      color: #263445;
+    }
+
+    /* Header */
+
+    header {
+      background: white;
+      padding: 17px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.04);
+    }
+
+    .logo {
+      font-size: 19px;
+      font-weight: bold;
+      color: #3456d1;
+      text-decoration: none;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .language-switch {
+      display: flex;
+      gap: 5px;
+    }
+
+    .language-switch button {
+      background: white;
+      border: 1px solid #dce2ef;
+      border-radius: 7px;
+      padding: 8px 10px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .language-switch button.active {
+      background: #3456d1;
+      color: white;
+      border-color: #3456d1;
+    }
+
+    .nav-link {
+      color: #3456d1;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    /* Main */
+
+    .container {
+      max-width: 1050px;
+      margin: 45px auto;
+      padding: 0 20px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .intro h1 {
+      font-size: 29px;
+      margin-bottom: 12px;
+      color: #24324a;
+    }
+
+    .intro p {
+      color: #8290a5;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* Cards */
+
+    .panel {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 30px rgba(40,60,100,.06);
+    }
+
+    /* Form */
+
+    .form-container {
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .form-group {
+      margin-bottom: 21px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 9px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .required {
+      color: #e65b5b;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #dce2ec;
+      border-radius: 9px;
+      font-size: 14px;
+      outline: none;
+      font-family: inherit;
+      background: white;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: #4566df;
+      box-shadow: 0 0 0 3px rgba(69,102,223,.1);
+    }
+
+    textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    /* Buttons */
+
+    .primary-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 9px;
+      background: #3456d1;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .primary-btn:hover {
+      background: #2545b9;
+    }
+
+    .primary-btn:disabled {
+      background: #9ba9d9;
+      cursor: not-allowed;
+    }
+
+    .small-btn {
+      border: none;
+      border-radius: 7px;
+      background: #3456d1;
+      color: white;
+      padding: 9px 13px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .small-btn:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    /* Messages */
+
+    .message {
+      display: none;
+      padding: 13px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .success {
+      display: block;
+      background: #e7f8ef;
+      color: #218653;
+    }
+
+    .error {
+      display: block;
+      background: #fff0f0;
+      color: #c33c3c;
+    }
+
+    /* Marketplace */
+
+    .market-tools {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .category-title {
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .category-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 27px;
+    }
+
+    .category-btn {
+      background: white;
+      color: #59677b;
+      border: 1px solid #dce2ec;
+      border-radius: 20px;
+      padding: 9px 17px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .category-btn.active {
+      background: #3456d1;
+      border-color: #3456d1;
+      color: white;
+    }
+
+    .result-info {
+      color: #8793a5;
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 17px;
+    }
+
+    .product-card {
+      background: white;
+      border: 1px solid #edf0f5;
+      border-radius: 13px;
+      padding: 21px;
+      box-shadow: 0 4px 16px rgba(40,60,100,.04);
+      min-width: 0;
+    }
+
+    .product-category {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: #eef2ff;
+      color: #3456d1;
+      font-size: 12px;
+      margin-bottom: 13px;
+    }
+
+    .product-name {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 9px;
+      overflow-wrap: anywhere;
+    }
+
+    .product-price {
+      color: #3456d1;
+      font-size: 17px;
+      font-weight: bold;
+      margin-bottom: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .product-note {
+      color: #8290a5;
+      font-size: 13px;
+      line-height: 1.7;
+      min-height: 25px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-area {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #edf0f5;
+    }
+
+    .contact-value {
+      margin-top: 10px;
+      color: #218653;
+      font-size: 14px;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+      display: none;
+    }
+
+    .empty-state {
+      background: white;
+      padding: 45px 20px;
+      border-radius: 12px;
+      text-align: center;
+      color: #8290a5;
+      grid-column: 1 / -1;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 35px;
+      color: #8290a5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 15px;
+      color: #9aa4b5;
+      font-size: 12px;
+    }
+
+    /* Responsive */
+
+    @media(max-width: 650px) {
+
+      header {
+        padding: 15px;
+        flex-direction: column;
+      }
+
+      .header-right {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .container {
+        margin: 28px auto;
+        padding: 0 14px;
+      }
+
+      .intro h1 {
+        font-size: 23px;
+      }
+
+      .panel {
+        padding: 21px 17px;
+      }
+
+      .market-tools {
+        grid-template-columns: 1fr;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+
+  <a href="?page=market" class="logo" data-i18n="logo">
+    캠퍼스 플리마켓
+  </a>
+
+  <div class="header-right">
+
+    <a href="?page=market"
+       class="nav-link"
+       data-i18n="marketNav">
+      상품 둘러보기
+    </a>
+
+    <a href="?page=post"
+       class="nav-link"
+       data-i18n="postNav">
+      상품 등록
+    </a>
+
+    <div class="language-switch">
+
+      <button onclick="changeLanguage('ko')" class="active">
+        한국어
+      </button>
+
+      <button onclick="changeLanguage('zh')">
+        中文
+      </button>
+
+      <button onclick="changeLanguage('en')">
+        English
+      </button>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+<!-- =========================
+     PUBLISH PAGE
+========================= -->
+
+<section id="postPage" style="display:none">
+
+  <div class="container form-container">
+
+    <div class="intro">
+
+      <h1 data-i18n="title">
+        캠퍼스 중고 물품 나눔
+      </h1>
+
+      <p data-i18n="subtitle">
+        사용하지 않는 물건에 새로운 주인을 찾아주세요!
+      </p>
+
+    </div>
+
+    <div class="panel">
+
+      <div id="postMessage" class="message"></div>
+
+      <form id="itemForm">
+
+        <div class="form-group">
+
+          <label>
+            <span data-i18n="itemLabel">물품명</span>
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="itemName"
+            type="text"
+            required
+            data-i18n-placeholder="itemPlaceholder"
+            placeholder="예: 미적분학 교재"
+          >
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            <span data-i18n="priceLabel">가격 / 상태</span>
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="price"
+            type="text"
+            required
+            data-i18n-placeholder="pricePlaceholder"
+            placeholder="예: 무료 나눔 / 5000원"
+          >
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            <span data-i18n="contactLabel">연락처</span>
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="contact"
+            type="text"
+            required
+            data-i18n-placeholder="contactPlaceholder"
+            placeholder="전화번호 또는 위챗"
+          >
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label data-i18n="noteLabel">비고</label>
+
+          <textarea
+            id="note"
+            data-i18n-placeholder="notePlaceholder"
+            placeholder="상품 상태, 거래 장소 등을 입력하세요."
+          ></textarea>
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            <span data-i18n="categoryLabel">분류</span>
+            <span class="required">*</span>
+          </label>
+
+          <select id="category" required>
+
+            <option value="" data-i18n="categoryPlaceholder">
+              카테고리를 선택하세요
+            </option>
+
+            <option value="书籍" data-i18n="books">
+              도서
+            </option>
+
+            <option value="数码" data-i18n="digital">
+              디지털
+            </option>
+
+            <option value="生活用品" data-i18n="daily">
+              생활용품
+            </option>
+
+            <option value="其他" data-i18n="other">
+              기타
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <button
+          type="submit"
+          class="primary-btn"
+          id="submitBtn"
+          data-i18n="submit"
+        >
+          상품 등록하기
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     MARKETPLACE PAGE
+========================= -->
+
+<section id="marketPage" style="display:none">
+
+  <div class="container">
+
+    <div class="intro">
+
+      <h1 data-i18n="marketTitle">
+        캠퍼스 플리마켓
+      </h1>
+
+      <p data-i18n="marketSubtitle">
+        필요한 물건을 검색하고 새로운 주인을 만나보세요!
+      </p>
+
+    </div>
+
+
+    <div class="panel">
+
+      <!-- Search -->
+
+      <div class="market-tools">
+
+        <input
+          id="searchInput"
+          type="search"
+          data-i18n-placeholder="searchPlaceholder"
+          placeholder="상품명을 검색하세요..."
+        >
+
+        <button
+          class="small-btn"
+          onclick="loadItems()"
+          data-i18n="refresh"
+        >
+          새로고침
+        </button>
+
+      </div>
+
+
+      <!-- Categories -->
+
+      <div class="category-title" data-i18n="categoryTitle">
+        상품 카테고리
+      </div>
+
+      <div class="category-buttons">
+
+        <button
+          class="category-btn active"
+          data-category="all"
+          onclick="selectCategory('all',this)"
+          data-i18n="all"
+        >
+          전체
+        </button>
+
+        <button
+          class="category-btn"
+          data-category="书籍"
+          onclick="selectCategory('书籍',this)"
+          data-i18n="books"
+        >
+          도서
+        </button>
+
+        <button
+          class="category-btn"
+          data-category="数码"
+          onclick="selectCategory('数码',this)"
+          data-i18n="digital"
+        >
+          디지털
+        </button>
+
+        <button
+          class="category-btn"
+          data-category="生活用品"
+          onclick="selectCategory('生活用品',this)"
+          data-i18n="daily"
+        >
+          생활용품
+        </button>
+
+        <button
+          class="category-btn"
+          data-category="其他"
+          onclick="selectCategory('其他',this)"
+          data-i18n="other"
+        >
+          기타
+        </button>
+
+      </div>
+
+
+      <div id="resultInfo" class="result-info"></div>
+
+      <div id="productList" class="product-grid">
+
+        <div class="loading" data-i18n="loading">
+          상품을 불러오는 중...
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<footer data-i18n="footer">
+  캠퍼스 플리마켓 · 학생들을 위한 중고 물품 나눔 공간
+</footer>
+
+
+<script>
+
+/*************************************************
+ * 1. INITIAL SETTINGS
+ *************************************************/
+
+const INITIAL_PAGE = <?!= JSON.stringify(initialPage) ?>;
+
+let currentLanguage = "ko";
+
+let allItems = [];
+
+let selectedCategory = "all";
+
+
+/*************************************************
+ * 2. THREE LANGUAGE TRANSLATIONS
+ *************************************************/
+
+const translations = {
+
+  ko: {
+
+    logo: "캠퍼스 플리마켓",
+
+    marketNav: "상품 둘러보기",
+    postNav: "상품 등록",
+
+    title: "캠퍼스 중고 물품 나눔",
+    subtitle: "사용하지 않는 물건에 새로운 주인을 찾아주세요!",
+
+    marketTitle: "캠퍼스 플리마켓",
+    marketSubtitle: "필요한 물건을 검색하고 새로운 주인을 만나보세요!",
+
+    itemLabel: "물품명",
+    itemPlaceholder: "예: 미적분학 교재",
+
+    priceLabel: "가격 / 상태",
+    pricePlaceholder: "예: 무료 나눔 / 5000원",
+
+    contactLabel: "연락처",
+    contactPlaceholder: "전화번호 또는 위챗",
+
+    noteLabel: "비고",
+    notePlaceholder: "상품 상태, 거래 장소 등을 입력하세요.",
+
+    categoryLabel: "분류",
+    categoryPlaceholder: "카테고리를 선택하세요",
+
+    books: "도서",
+    digital: "디지털",
+    daily: "생활용품",
+    other: "기타",
+
+    submit: "상품 등록하기",
+    loadingSubmit: "등록 중...",
+
+    success: "Posted! Hope it finds a good home!",
+    error: "등록에 실패했습니다. 다시 시도해주세요.",
+
+    searchPlaceholder: "상품명을 검색하세요...",
+    categoryTitle: "상품 카테고리",
+
+    all: "전체",
+    refresh: "새로고침",
+
+    contactSeller: "판매자에게 연락하기",
+    hideContact: "연락처 숨기기",
+
+    resultCount: "개의 상품",
+    noItems: "아직 등록된 상품이 없습니다.",
+    noResults: "검색 결과가 없습니다.",
+
+    loading: "상품을 불러오는 중...",
+    loadError: "상품을 불러오지 못했습니다. 다시 시도해주세요.",
+
+    contactError: "연락처를 불러오지 못했습니다.",
+
+    noNote: "추가 설명이 없습니다.",
+
+    footer: "캠퍼스 플리마켓 · 학생들을 위한 중고 물품 나눔 공간"
+
+  },
+
+
+  zh: {
+
+    logo: "校园跳蚤市场",
+
+    marketNav: "浏览商品",
+    postNav: "发布商品",
+
+    title: "校园闲置物品流转",
+    subtitle: "让闲置物品找到新的主人！",
+
+    marketTitle: "校园跳蚤市场",
+    marketSubtitle: "搜索你需要的物品，发现校园好物！",
+
+    itemLabel: "物品名称",
+    itemPlaceholder: "例如：微积分教材",
+
+    priceLabel: "价格 / 状态",
+    pricePlaceholder: "例如：免费送 / 5000韩元",
+
+    contactLabel: "联系方式",
+    contactPlaceholder: "请输入微信或电话号码",
+
+    noteLabel: "备注",
+    notePlaceholder: "请输入物品成色、自取地点等信息。",
+
+    categoryLabel: "分类",
+    categoryPlaceholder: "请选择商品分类",
+
+    books: "书籍",
+    digital: "数码",
+    daily: "生活用品",
+    other: "其他",
+
+    submit: "发布商品",
+    loadingSubmit: "正在发布...",
+
+    success: "Posted! Hope it finds a good home!",
+    error: "发布失败，请稍后重试。",
+
+    searchPlaceholder: "请输入商品名称关键词...",
+    categoryTitle: "商品分类",
+
+    all: "全部",
+    refresh: "刷新商品",
+
+    contactSeller: "联系卖家",
+    hideContact: "隐藏联系方式",
+
+    resultCount: "件商品",
+    noItems: "目前还没有发布的商品。",
+    noResults: "没有找到符合条件的商品。",
+
+    loading: "正在加载商品...",
+    loadError: "商品加载失败，请刷新重试。",
+
+    contactError: "无法获取联系方式。",
+
+    noNote: "暂无备注信息。",
+
+    footer: "校园跳蚤市场 · 为学生提供闲置物品流转空间"
+
+  },
+
+
+  en: {
+
+    logo: "Campus Flea Market",
+
+    marketNav: "Marketplace",
+    postNav: "Post Item",
+
+    title: "Campus Second-hand Marketplace",
+    subtitle: "Give your unused items a new home!",
+
+    marketTitle: "Campus Flea Market",
+    marketSubtitle: "Find useful items and give them a new home!",
+
+    itemLabel: "Item Name",
+    itemPlaceholder: "e.g. Calculus textbook",
+
+    priceLabel: "Price / Condition",
+    pricePlaceholder: "e.g. Free / 5000 KRW",
+
+    contactLabel: "Contact",
+    contactPlaceholder: "Phone number or WeChat",
+
+    noteLabel: "Note",
+    notePlaceholder: "Item condition, pickup location, etc.",
+
+    categoryLabel: "Category",
+    categoryPlaceholder: "Select a category",
+
+    books: "Books",
+    digital: "Electronics",
+    daily: "Daily Essentials",
+    other: "Others",
+
+    submit: "Publish Item",
+    loadingSubmit: "Publishing...",
+
+    success: "Posted! Hope it finds a good home!",
+    error: "Publication failed. Please try again.",
+
+    searchPlaceholder: "Search by item name...",
+    categoryTitle: "Categories",
+
+    all: "All",
+    refresh: "Refresh",
+
+    contactSeller: "Contact Seller",
+    hideContact: "Hide Contact",
+
+    resultCount: "items",
+    noItems: "No items have been posted yet.",
+    noResults: "No matching items found.",
+
+    loading: "Loading items...",
+    loadError: "Failed to load items. Please try again.",
+
+    contactError: "Unable to load contact information.",
+
+    noNote: "No additional information.",
+
+    footer: "Campus Flea Market · A place for students to exchange used items"
+
+  }
+
+};
+
+
+/*************************************************
+ * 3. LANGUAGE SWITCHING
+ *************************************************/
+
+function changeLanguage(lang) {
+
+  currentLanguage = lang;
+
+  const t = translations[lang];
+
+  document.documentElement.lang = lang;
+
+  // Update normal text
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+
+    const key = el.dataset.i18n;
+
+    if (t[key] !== undefined) {
+      el.textContent = t[key];
+    }
+
+  });
+
+
+  // Update placeholders
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+
+    const key = el.dataset.i18nPlaceholder;
+
+    if (t[key] !== undefined) {
+      el.placeholder = t[key];
+    }
+
+  });
+
+
+  // Update language button styles
+  document.querySelectorAll(".language-switch button").forEach(btn => {
+
+    btn.classList.toggle(
+      "active",
+      btn.textContent.trim() ===
+      ({ko:"한국어",zh:"中文",en:"English"})[lang]
+    );
+
+  });
+
+  // Update dynamically generated product cards
+  renderItems();
+
+}
+
+
+/*************************************************
+ * 4. CATEGORY TRANSLATION
+ *************************************************/
+
+function categoryName(category) {
+
+  const t = translations[currentLanguage];
+
+  const names = {
+    "书籍": t.books,
+    "数码": t.digital,
+    "生活用品": t.daily,
+    "其他": t.other
+  };
+
+  return names[category] || t.other;
+
+}
+
+
+/*************************************************
+ * 5. PAGE INITIALIZATION
+ *************************************************/
+
+if (INITIAL_PAGE === "post") {
+
+  document.getElementById("postPage").style.display = "block";
+
+} else {
+
+  document.getElementById("marketPage").style.display = "block";
+
+  loadItems();
+
+}
+
+
+/*************************************************
+ * 6. SUBMIT NEW ITEM
+ *************************************************/
+
+document.getElementById("itemForm").addEventListener(
+  "submit",
+  function(e) {
+
+    e.preventDefault();
+
+    const form = this;
+
+    const button = document.getElementById("submitBtn");
+
+    const message = document.getElementById("postMessage");
+
+    const data = {
+
+      itemName: document.getElementById("itemName").value.trim(),
+
+      price: document.getElementById("price").value.trim(),
+
+      contact: document.getElementById("contact").value.trim(),
+
+      note: document.getElementById("note").value.trim(),
+
+      category: document.getElementById("category").value
+
+    };
+
+
+    if (
+      !data.itemName ||
+      !data.price ||
+      !data.contact ||
+      !data.category
+    ) {
+      return;
+    }
+
+
+    button.disabled = true;
+
+    button.textContent = translations[currentLanguage].loadingSubmit;
+
+    message.className = "message";
+    message.style.display = "none";
+
+
+    google.script.run
+
+      .withSuccessHandler(function(result) {
+
+        button.disabled = false;
+
+        button.textContent = translations[currentLanguage].submit;
+
+
+        if (result && result.success) {
+
+          message.textContent = translations[currentLanguage].success;
+
+          message.className = "message success";
+
+          message.style.display = "block";
+
+          form.reset();
+
+        } else {
+
+          message.textContent = translations[currentLanguage].error;
+
+          message.className = "message error";
+
+          message.style.display = "block";
+
+        }
+
+      })
+
+
+      .withFailureHandler(function(error) {
+
+        button.disabled = false;
+
+        button.textContent = translations[currentLanguage].submit;
+
+        message.textContent = translations[currentLanguage].error;
+
+        message.className = "message error";
+
+        message.style.display = "block";
+
+        console.error(error);
+
+      })
+
+
+      .saveItem(data);
+
+  }
+);
+
+
+/*************************************************
+ * 7. LOAD ALL PRODUCTS
+ *************************************************/
+
+function loadItems() {
+
+  const list = document.getElementById("productList");
+
+  list.textContent = "";
+
+  const loading = document.createElement("div");
+
+  loading.className = "loading";
+
+  loading.textContent = translations[currentLanguage].loading;
+
+  list.appendChild(loading);
+
+
+  google.script.run
+
+    .withSuccessHandler(function(items) {
+
+      allItems = Array.isArray(items) ? items : [];
+
+      renderItems();
+
+    })
+
+
+    .withFailureHandler(function(error) {
+
+      list.textContent = translations[currentLanguage].loadError;
+
+      console.error(error);
+
+    })
+
+
+    .getItems();
+
+}
+
+
+/*************************************************
+ * 8. CATEGORY FILTER
+ *************************************************/
+
+function selectCategory(category, button) {
+
+  selectedCategory = category;
+
+  document.querySelectorAll(".category-btn").forEach(btn => {
+
+    btn.classList.remove("active");
+
+  });
+
+  button.classList.add("active");
+
+  renderItems();
+
+}
+
+
+/*************************************************
+ * 9. SEARCH + FILTER + RENDER
+ *************************************************/
+
+document.getElementById("searchInput").addEventListener(
+  "input",
+  renderItems
+);
+
+
+function renderItems() {
+
+  const list = document.getElementById("productList");
+
+  const resultInfo = document.getElementById("resultInfo");
+
+  if (!list) return;
+
+  const keyword = (
+    document.getElementById("searchInput")?.value || ""
+  ).trim().toLocaleLowerCase();
+
+
+  // Filter by name and category
+  const filtered = allItems.filter(item => {
+
+    const matchesName = String(item.itemName || "")
+      .toLocaleLowerCase()
+      .includes(keyword);
+
+    const matchesCategory =
+      selectedCategory === "all" ||
+      item.category === selectedCategory;
+
+    return matchesName && matchesCategory;
+
+  });
+
+
+  list.textContent = "";
+
+
+  resultInfo.textContent =
+    filtered.length + " " + translations[currentLanguage].resultCount;
+
+
+  if (filtered.length === 0) {
+
+    const empty = document.createElement("div");
+
+    empty.className = "empty-state";
+
+    empty.textContent = allItems.length === 0
+      ? translations[currentLanguage].noItems
+      : translations[currentLanguage].noResults;
+
+    list.appendChild(empty);
+
+    return;
+
+  }
+
+
+  filtered.forEach(item => {
+
+    const card = document.createElement("div");
+
+    card.className = "product-card";
+
+
+    // Category
+    const category = document.createElement("div");
+
+    category.className = "product-category";
+
+    category.textContent = categoryName(item.category);
+
+
+    // Item name
+    const name = document.createElement("div");
+
+    name.className = "product-name";
+
+    name.textContent = item.itemName;
+
+
+    // Price
+    const price = document.createElement("div");
+
+    price.className = "product-price";
+
+    price.textContent = item.price;
+
+
+    // Note
+    const note = document.createElement("div");
+
+    note.className = "product-note";
+
+    note.textContent = item.note ||
+      translations[currentLanguage].noNote;
+
+
+    // Contact area
+    const contactArea = document.createElement("div");
+
+    contactArea.className = "contact-area";
+
+
+    const contactButton = document.createElement("button");
+
+    contactButton.className = "small-btn";
+
+    contactButton.textContent =
+      translations[currentLanguage].contactSeller;
+
+
+    const contactValue = document.createElement("div");
+
+    contactValue.className = "contact-value";
+
+
+    let contactLoaded = false;
+
+
+    // Click to reveal contact
+    contactButton.addEventListener("click", function() {
+
+      if (contactLoaded) {
+
+        const visible = contactValue.style.display === "block";
+
+        contactValue.style.display = visible ? "none" : "block";
+
+        contactButton.textContent = visible
+          ? translations[currentLanguage].contactSeller
+          : translations[currentLanguage].hideContact;
+
+        return;
+
+      }
+
+
+      contactButton.disabled = true;
+
+      google.script.run
+
+        .withSuccessHandler(function(contact) {
+
+          contactLoaded = true;
+
+          contactValue.textContent = contact;
+
+          contactValue.style.display = "block";
+
+          contactButton.disabled = false;
+
+          contactButton.textContent =
+            translations[currentLanguage].hideContact;
+
+        })
+
+
+        .withFailureHandler(function(error) {
+
+          contactButton.disabled = false;
+
+          contactValue.textContent =
+            translations[currentLanguage].contactError;
+
+          contactValue.style.display = "block";
+
+          console.error(error);
+
+        })
+
+
+        .getContact(item.row);
+
+    });
+
+
+    contactArea.appendChild(contactButton);
+
+    contactArea.appendChild(contactValue);
+
+
+    card.appendChild(category);
+
+    card.appendChild(name);
+
+    card.appendChild(price);
+
+    card.appendChild(note);
+
+    card.appendChild(contactArea);
+
+
+    list.appendChild(card);
+
+  });
+
+}
+
+
+/*************************************************
+ * 10. DEFAULT LANGUAGE
+ *************************************************/
+
+changeLanguage("ko");
+
+</script>
+
+</body>
+</html>
